@@ -1,0 +1,264 @@
+.container {
+  background: linear-gradient(135deg, #eef4ff 0%, #f5f8ff 100%);
+}
+
+.container .card {
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.08);
+  padding: 32px 36px;
+}
+
+.container h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.container h5,
+.container h4 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 28px;
+}
+
+.container label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.container select,
+.container input {
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #0f172a;
+  transition: all 0.25s ease;
+}
+
+.container select:focus,
+.container input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  outline: none;
+}
+
+.container input[type="number"] {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.container .text-muted,
+.container p {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.container hr {
+  margin: 24px 0;
+  border-color: #e5e7eb;
+}
+
+.container .fw-bold {
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.container .fw-bold span:last-child {
+  color: #4f46e5;
+}
+
+.container .btn {
+  height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.container .btn-secondary {
+  background: #f1f5f9;
+  border: none;
+  color: #334155;
+}
+
+.container .btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.container .btn-primary,
+.container .btn-dark {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border: none;
+  color: #ffffff;
+}
+
+.container .btn-primary:hover,
+.container .btn-dark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.35);
+}
+
+.container .d-flex.justify-content-between {
+  margin-top: 28px;
+}
+
+@media (max-width: 768px) {
+  .container .card {
+    padding: 24px 20px;
+  }
+
+  .container .d-flex.justify-content-between {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .container .btn {
+    width: 100%;
+  }
+
+.container .card {
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18) !important;
+  padding: 40px 48px !important;
+  animation: fadeIn 0.4s ease;
+}
+
+.card-title {
+  font-size: 26px !important;
+  font-weight: 700;
+  text-align: center;
+  color: #1e293b !important;
+  margin-bottom: 24px;
+}
+
+.container label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.form-select,
+.form-control {
+  height: 58px !important;
+  border-radius: 16px !important;
+  border: 1px solid #dbeafe !important;
+  background: #f8fbff !important;
+  padding: 0 18px !important;
+  font-size: 16px !important;
+  box-shadow: 0 4px 14px rgba(148, 163, 184, 0.12);
+  transition: all 0.25s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.28) !important;
+}
+
+.container input[type="number"] {
+  font-weight: 700 !important;
+  font-size: 18px !important;
+}
+
+.container p {
+  font-size: 15px !important;
+  color: #475569 !important;
+}
+
+.container b {
+  color: #1e293b !important;
+  font-size: 16px;
+}
+
+.container hr {
+  border-color: #e2e8f0;
+  margin: 22px 0;
+}
+
+.container .fw-bold {
+  color: #4f46e5 !important;
+  font-size: 18px !important;
+}
+
+.container .btn {
+  height: 50px !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.btn-secondary {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: none;
+  transition: 0.25s;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0 !important;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #3b82f6, #6366f1) !important;
+  border: none !important;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35) !important;
+  transition: 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.45) !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+}
+:host {
+  font-size: 20px;
+}
+
+h3, h4 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+label {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+input,
+select,
+.form-control,
+.form-select {
+  font-size: 18px;
+  height: 56px;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+p, span, div {
+  font-size: 18px;
+}
+
+strong, b {
+  font-size: 22px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 20px;
+  border-radius: 12px;
+}

@@ -1,0 +1,95 @@
+<div class="transaction-card">
+ 
+<div class="transaction-header">
+<h2 class="fw-bold m-0">Transaction History</h2>
+ 
+    <div class="header-filters">
+<input class="form-control"
+
+             placeholder="Search by account number"
+
+             [(ngModel)]="searchText" />
+ 
+      <select class="form-select"
+
+              [(ngModel)]="selectedType">
+<option>All</option>
+<option>Self Transfer</option>
+<option>Transfer to Others</option>
+</select>
+ 
+      <select class="form-select"
+
+              [(ngModel)]="selectedCurrency">
+<option>All</option>
+<option>USD</option>
+<option>EUR</option>
+<option>GBP</option>
+<option>INR</option>
+<option>JPY</option>
+</select>
+</div>
+</div>
+ 
+<div class="transaction-body">
+ 
+    <p class="text-muted count-text">
+
+      {{ filteredTransactions.length }} transactions
+</p>
+ 
+<div *ngIf="filteredTransactions.length === 0"
+
+         class="text-center no-data">
+
+      No transactions found
+</div>
+ 
+<div *ngFor="let txn of filteredTransactions"
+
+         class="card txn-card mb-3">
+ 
+      <div class="card-body d-flex justify-content-between">
+ 
+        <div class="left">
+ 
+          <h6 class="fw-bold mb-1">
+
+            {{ txn.transactionType === 'SELF_TRANSFER'
+
+                ? 'Self Transfer'
+
+                : 'Transfer to Beneficiary' }}
+</h6>
+ 
+<div class="text-muted small mb-1">
+<strong>Txn ID:</strong> {{ txn.transactionId }}
+</div>
+ 
+          <div class="account-flow">
+  {{ txn.fromAccountNumber }} → {{ txn.toAccountNumber }}
+</div>
+
+<div class="amount-flow">
+  {{ txn.debitAmount }} {{ txn.fromCurrency }} →
+  {{ txn.creditAmount }} {{ txn.toCurrency }}
+</div>
+
+ 
+          <div class="text-muted small mt-1">
+
+            {{ getTimeAgo(txn.createdAt) }}
+</div>
+</div>
+ 
+        <span class="badge bg-success status-badge">
+
+          {{ txn.status }}
+</span>
+ 
+      </div>
+</div>
+</div>
+</div>
+
+ 

@@ -1,0 +1,69 @@
+<div class="card mt-4">
+  <div class="card-body">
+
+    <h4 class="card-title mb-3">Self Transfer</h4>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">From wallet</label>
+        <select class="form-select"
+                [(ngModel)]="fromWalletId"
+                (change)="loadRates()">
+          <option [ngValue]="null">Select wallet</option>
+          @for (wallet of wallets; track wallet.id) {
+            <option [ngValue]="wallet.id">
+              {{ wallet.nickname }} ({{ wallet.currency | uppercase }})
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">To wallet</label>
+        <select class="form-select"
+                [(ngModel)]="toWalletId">
+          <option [ngValue]="null">Select wallet</option>
+          @for (wallet of filteredToWallets; track wallet.id) {
+            <option [ngValue]="wallet.id">
+              {{ wallet.nickname }} ({{ wallet.currency | uppercase }})
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Enter amount</label>
+      <input type="number"
+             class="form-control"
+             [(ngModel)]="amount"
+             min="1"
+             (input)="validateAmount()">
+    </div>
+
+    <div class="mt-3">
+      <p>Exchange rate: {{ exchangeRate }}</p>
+      <p>Converted amount: {{ convertedAmount }}</p>
+      <p>Fee: ₹ {{ fee }}</p>
+
+      <hr>
+
+      <p><b>You pay:</b> {{ youPay }}</p>
+      <p><b>Receiver gets:</b> {{ convertedAmount }}</p>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn btn-secondary"
+              (click)="back.emit()">
+        Back
+      </button>
+
+      <button class="btn btn-primary"
+              [disabled]="!fromWalletId || !toWalletId || amount <= 0"
+              (click)="onContinue()">
+        Continue
+      </button>
+    </div>
+
+  </div>
+</div>

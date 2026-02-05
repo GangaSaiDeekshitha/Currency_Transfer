@@ -1,0 +1,179 @@
+<div class="top-bar">
+  <div class="back-home" routerLink="/">
+    ← Back to Home
+  </div>
+</div>
+ 
+@if(!showTerms){
+ 
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+ 
+      <div class="reg-card-header text-center mb-4">
+        <div class="reg-card-logo">
+          <div class="reg-card-icon">✦</div>
+          <div class="reg-card-text">Transfera</div>
+        </div>
+ 
+        <h4 class="mt-3">Create Account</h4>
+        <p class="reg-subtext">Join millions of users worldwide</p>
+      </div>
+ 
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+ 
+        <div class="mb-3">
+          <label>User Name</label>
+          <input class="form-control"
+                 formControlName="username"
+                 [class.is-invalid]="username.invalid && username.touched">
+ 
+          @if(username.invalid && username.touched){
+            <div class="text-danger small">
+              @if(username.hasError('required')){ <small>User name is required</small> }
+              @if(username.hasError('minlength')){ <small>Minimum 3 characters</small> }
+            </div>
+          }
+        </div>
+ 
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email"
+                 class="form-control"
+                 formControlName="email"
+                 [class.is-invalid]="email.invalid && email.touched">
+ 
+          @if(email.invalid && email.touched){
+            <div class="text-danger small">
+              @if(email.hasError('required')){ <small>Email is required</small> }
+              @if(email.hasError('email')){ <small>Invalid email format</small> }
+              @if(email.hasError('pattern')){ <small>Email must end with &#64;gmail.com</small> }
+
+            </div>
+          }
+        </div>
+ 
+        <div class="mb-3">
+          <label>Mobile Number</label>
+          <input class="form-control"
+                 maxlength="10"
+                 formControlName="phone"
+                 (input)="limitPhone($event)"
+                 [class.is-invalid]="phone.invalid && phone.touched">
+ 
+          @if(phone.invalid && phone.touched){
+            <div class="text-danger small">
+              <small>Mobile number must be exactly 10 digits</small>
+            </div>
+          }
+        </div>
+ 
+        <div class="mb-3">
+          <label>Date of Birth</label>
+          <input type="date"
+                 class="form-control"
+                 formControlName="dob"
+                 [class.is-invalid]="dob.invalid && dob.touched">
+ 
+          @if(dob.invalid && dob.touched){
+            <div class="text-danger small">
+              @if(dob.hasError('required')){ <small>Date of birth is required</small> }
+              @if(dob.hasError('futureDate')){ <small>Date of birth cannot be future</small> }
+              @if(dob.hasError('underAge')){ <small>You must be at least 18</small> }
+            </div>
+          }
+        </div>
+ 
+        <div class="mb-3">
+          <label>Gender</label>
+          <select class="form-control" formControlName="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+ 
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password"
+                 class="form-control"
+                 formControlName="password"
+                 [class.is-invalid]="password.invalid && password.touched">
+ 
+          @if(password.touched){
+            <ul class="list-unstyled mt-2 small">
+              <li [class.text-success]="hasUppercase()" [class.text-danger]="!hasUppercase()">✔ At least 1 uppercase</li>
+              <li [class.text-success]="hasLowercase()" [class.text-danger]="!hasLowercase()">✔ At least 1 lowercase</li>
+              <li [class.text-success]="hasNumber()" [class.text-danger]="!hasNumber()">✔ At least 1 number</li>
+              <li [class.text-success]="hasSpecialChar()" [class.text-danger]="!hasSpecialChar()">✔ Must contain special char</li>
+              <li [class.text-success]="hasValidLength()" [class.text-danger]="!hasValidLength()">✔ 8–15 characters</li>
+            </ul>
+          }
+        </div>
+ 
+        <div class="mb-3">
+          <label>Confirm Password</label>
+          <input type="password"
+                 class="form-control"
+                 formControlName="confirmPassword"
+                 [class.is-invalid]="confirmPassword.touched &&
+                  (confirmPassword.invalid || registerForm.hasError('passwordMismatch'))">
+ 
+          @if(confirmPassword.touched &&
+              (confirmPassword.invalid || registerForm.hasError('passwordMismatch'))){
+            <div class="text-danger small">
+              @if(confirmPassword.hasError('required')){ <small>Confirm password required</small> }
+              @if(registerForm.hasError('passwordMismatch')){ <small>Password mismatch</small> }
+            </div>
+          }
+        </div>
+ 
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" formControlName="terms">
+          <label class="form-check-label">
+            I accept <a href="javascript:void(0)" (click)="showTerms = true">Terms & Conditions</a>
+          </label>
+        </div>
+ 
+        <button class="btn btn-primary w-100" type="submit" [disabled]="registerForm.invalid">
+          Register
+        </button>
+      </form>
+ 
+      <div class="text-center mt-3">
+        <a routerLink="/login">Already a user? Login</a>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+ 
+}
+ 
+@if(showTerms){
+ 
+<div class="container mt-5">
+  <div class="col-md-8 mx-auto">
+    <h3>Terms & Conditions</h3>
+ 
+    <p>
+      Welcome to <b>Transfera</b>. By registering, you agree to the following:
+    </p>
+ 
+    <ul>
+      <li>You must provide accurate personal information.</li>
+      <li>You are responsible for maintaining account security.</li>
+      <li>Wallet balances are subject to verification.</li>
+      <li>Currency exchange rates may vary.</li>
+      <li>Suspicious activity may result in account suspension.</li>
+    </ul>
+ 
+    <button class="btn btn-primary mt-3" (click)="showTerms = false">
+      Back to Registration
+    </button>
+  </div>
+</div>
+ 
+}
+ 
+ 

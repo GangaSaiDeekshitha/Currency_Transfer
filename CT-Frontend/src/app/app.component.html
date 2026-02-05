@@ -1,0 +1,42 @@
+<div *ngIf="showNavbar()" class="top-nav">
+
+  <div class="nav-left">
+    <h2>Welcome, {{ userName }}</h2>
+    <p>Manage wallets & transfers seamlessly</p>
+  </div>
+
+  <div class="nav-center">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/create-wallet" routerLinkActive="active">Link Account</a>
+    <a routerLink="/manage-wallet" routerLinkActive="active">Wallets</a>
+    <a routerLink="/send-money" routerLinkActive="active">Send Money</a>
+    <a routerLink="/beneficiary-list" routerLinkActive="active">Beneficiaries</a>
+    <a routerLink="/transaction-history" routerLinkActive="active">Transactions</a>
+  </div>
+
+  <div class="nav-right" (click)="$event.stopPropagation()">
+
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+      class="profile-icon"
+      (click)="toggleProfileMenu($event)"
+    />
+
+    <div class="profile-menu" *ngIf="showProfileMenu">
+      <div class="menu-arrow"></div>
+
+      <button class="dropdown-item" (click)="goToProfile($event)">
+        👤 Profile
+      </button>
+
+      <button class="dropdown-item logout" (click)="logout($event)">
+        📕 Logout
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div [class.with-navbar]="showNavbar()" class="page-content">
+  <router-outlet></router-outlet>
+</div>

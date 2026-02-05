@@ -1,0 +1,145 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b1d3a, #0f2a5f);
+  padding-top: 90px;
+}
+ 
+
+.page-title {
+  max-width: 1150px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 20px 28px;
+  border-radius: 22px 22px 0 0;
+ 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+ 
+.add-btn {
+  background: #ffffff;
+  color: #4f46e5;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+ 
+.add-btn:hover {
+  background: #eef2ff;
+  transform: translateY(-2px);
+}
+ 
+
+.beneficiary-body {
+  max-width: 1150px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px 40px;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.25);
+}
+ 
+
+.beneficiary-table {
+  width: 100%;
+  border-spacing: 0 14px;
+  border-collapse: separate;
+}
+ 
+.beneficiary-table thead th {
+  text-align: left;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+}
+ 
+.beneficiary-table tbody tr {
+  background: #f8fafc;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+ 
+.beneficiary-table tbody td {
+  padding: 16px;
+  color: #0f172a;
+  font-size: 14px;
+}
+ 
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+ 
+.status-badge.active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+ 
+.status-badge.inactive {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+ 
+
+.action-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+ 
+.action-btn.danger {
+  background: transparent;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+}
+ 
+.action-btn.danger:hover {
+  background: #dc2626;
+  color: white;
+}
+ 
+.action-btn.success {
+  background: transparent;
+  color: #16a34a;
+  border: 1px solid #16a34a;
+}
+ 
+.action-btn.success:hover {
+  background: #16a34a;
+  color: white;
+}
+ 
+.empty-state {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  padding: 40px 0;
+}
+ 
+@media (max-width: 768px) {
+  .page-title,
+  .beneficiary-body {
+    padding: 20px;
+  }
+ 
+  .beneficiary-table tbody td {
+    font-size: 13px;
+  }
+}
+ 
+ 

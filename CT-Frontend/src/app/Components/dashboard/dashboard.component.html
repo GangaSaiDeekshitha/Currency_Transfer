@@ -1,0 +1,35 @@
+
+
+<div class="dashboard-container">
+
+  <div class="glass-card">
+    <h4 class="section-title">⚡ Quick Actions</h4>
+    <div class="quick-actions">
+      <button routerLink="/send-money">💸 Send Money</button>
+      <button routerLink="/create-wallet">💳 Create Wallet</button>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <h4 class="section-title">🛠 Services</h4>
+
+    <div class="service-grid">
+      <div class="service-item wallet" routerLink="/manage-wallet">
+        <h5>💳 Wallets</h5>
+        <p>Manage balances & status</p>
+      </div>
+
+      <div class="service-item beneficiary" routerLink="/beneficiary-list">
+        <h5>👥 Beneficiaries</h5>
+        <p>Add & manage receivers</p>
+      </div>
+
+      <div class="service-item transaction" routerLink="/transaction-history">
+        <h5>📄 Transactions</h5>
+        <p>Track transfer history</p>
+      </div>
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,234 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b1d3a, #0f2a5f);
+  padding-top: 80px;
+  text-align: center;
+  font-size: 18px; 
+}
+
+h2 {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.select-title {
+  color: #cbd5e1;
+  margin-bottom: 40px;
+  font-size: 20px;
+}
+
+.transfer-type-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 30px;
+}
+
+.transfer-card {
+  width: 340px;
+  height: 360px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 32px;
+  color: #ffffff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.transfer-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 40px 100px rgba(147, 51, 234, 0.6);
+  border-color: #818cf8;
+}
+
+.transfer-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 46px; 
+  margin-bottom: 24px;
+  box-shadow: 0 15px 40px rgba(147, 51, 234, 0.6);
+}
+
+.transfer-card h4 {
+  font-size: 24px; 
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.transfer-card p {
+  font-size: 16px; 
+  color: #cbd5e1;
+  max-width: 240px;
+  text-align: center;
+}
+
+.self-transfer-card {
+  width: 520px;
+  padding: 36px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,0.6);
+  margin: 30px auto;
+  text-align: left;
+  font-size: 18px;
+}
+
+.currency-box {
+  border-radius: 20px;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+  height: 80px;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.currency-box:hover {
+  border-color: #6366f1;
+  box-shadow: 0 8px 30px rgba(99,102,241,0.25);
+}
+
+.swap-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  box-shadow: 0 12px 35px rgba(99,102,241,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.amount-input {
+  border-radius: 16px;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+  height: 68px;
+  padding: 0 18px;
+  font-size: 22px; 
+  font-weight: 700;
+}
+
+.review-btn {
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 16px;
+  font-size: 20px; 
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  box-shadow: 0 10px 30px rgba(99,102,241,0.4);
+  transition: 0.25s;
+}
+
+.review-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px rgba(99,102,241,0.5);
+}
+
+.security-text {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.spinner-border {
+  width: 56px;
+  height: 56px;
+  border-width: 4px;
+  color: #60a5fa;
+}
+
+.processing-text,
+p {
+  color: #e0f2fe;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .transfer-type-wrapper {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .transfer-card {
+    width: 95%;
+    height: auto;
+  }
+
+  .self-transfer-card {
+    width: 95%;
+  }
+}
+
+.card {
+  font-size: 20px !important;
+  padding: 28px !important;
+}
+
+.card h4, 
+.card h5, 
+.card h6 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+.card p,
+.card span,
+.card div,
+.card small {
+  font-size: 18px !important;
+}
+
+.card .form-select,
+.card .form-control {
+  height: 55px !important;
+  font-size: 18px !important;
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+}
+
+.card input[type="number"],
+.card input[type="text"] {
+  font-size: 20px !important;
+  height: 55px !important;
+  border-radius: 12px !important;
+}
+
+.card b,
+.card strong {
+  font-size: 22px !important;
+}
+
+.card button {
+  font-size: 18px !important;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+}

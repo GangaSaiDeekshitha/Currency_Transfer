@@ -1,0 +1,83 @@
+.top-nav {
+  width: 100%;
+  background: linear-gradient(90deg, #0b1d3a, #1e3a8a);
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+}
+
+.nav-center a {
+  margin: 0 12px;
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-center a.active,
+.nav-center a:hover {
+  color: #fff;
+  border-bottom: 2px solid white;
+}
+
+.profile-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.7);
+}
+
+.profile-menu {
+  position: absolute;
+  right: 0;
+  top: 58px;
+  width: 180px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px 0;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 0.2s ease;
+}
+
+.menu-arrow {
+  width: 14px;
+  height: 14px;
+  background: white;
+  position: absolute;
+  top: -7px;
+  right: 16px;
+  transform: rotate(45deg);
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+.dropdown-item:hover {
+  background: #f1f5f9;
+}
+
+.logout {
+  color: #dc2626 !important;
+}
+
+.with-navbar {
+  padding-top: 30px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

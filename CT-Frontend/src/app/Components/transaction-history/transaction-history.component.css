@@ -1,0 +1,145 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b1d3a, #0f2a5f);
+  padding: 40px 20px;
+}
+
+.transaction-card {
+  max-width: 1150px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(18px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.transaction-header {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  padding: 22px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.transaction-header h2 {
+  color: #ffffff;
+  font-size: 28px;   
+  font-weight: 800;
+}
+
+.header-filters {
+  display: flex;
+  gap: 14px;
+}
+
+.header-filters input,
+.header-filters select {
+  height: 44px;      
+  border-radius: 14px;
+  border: none;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 16px;   
+  font-weight: 600;  
+}
+
+.transaction-body {
+  padding: 30px 34px;
+  color: #e2e8f0;
+}
+
+.count-text {
+  color: #ffffff !important;
+  margin-bottom: 14px;
+  font-size: 18px;    
+  font-weight: 600;
+}
+
+.no-data {
+  font-size: 20px;   
+  padding: 22px 0;
+  color: #ffffff !important;
+  opacity: 0.9;
+}
+
+.txn-card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 0 !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35) !important;
+  margin-bottom: 22px;
+}
+
+.card-body {
+  padding: 22px 26px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-body h6 {
+  color: #ffffff;
+  font-size: 20px;    
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.card-body .small,
+.card-body .text-muted {
+  font-size: 16px !important;  
+  color: #cbd5e1 !important;
+  line-height: 1.4;
+}
+
+.status-badge {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  padding: 8px 18px;
+  font-size: 14px;     
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .transaction-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .header-filters {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-filters input,
+  .header-filters select {
+    width: 100%;
+  }
+}
+
+.account-flow {
+  font-size: 18px;          
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+}
+
+.amount-flow {
+  font-size: 17px;         
+  font-weight: 600;
+  color: #e0e7ff;
+  margin-top: 4px;
+}
+
+.card-body .text-muted.small {
+  font-size: 14px !important;
+  color: #cbd5e1 !important;
+}

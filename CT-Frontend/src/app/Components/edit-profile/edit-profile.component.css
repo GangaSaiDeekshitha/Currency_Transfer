@@ -1,0 +1,79 @@
+.edit-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top,
+      #0a1c46 0%,
+      #0f2f67 40%,
+      #113878 75%,
+      #0a1c46 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 0;
+}
+
+.edit-card {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 35px 40px;
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.edit-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+.edit-input {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  height: 45px;
+  color: white;
+}
+
+.edit-input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #9d73ff;
+  box-shadow: 0 0 10px rgba(157, 115, 255, 0.6);
+  color: white;
+}
+
+.edit-divider {
+  border-color: rgba(255, 255, 255, 0.25);
+  margin: 18px 0;
+}
+
+.save-btn {
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5863f8, #9d3bff);
+  color: white;
+  box-shadow: 0 10px 25px rgba(120, 75, 255, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.save-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(120, 75, 255, 0.55);
+}
+
+.text-danger {
+  color: #ff7b7b !important;
+}

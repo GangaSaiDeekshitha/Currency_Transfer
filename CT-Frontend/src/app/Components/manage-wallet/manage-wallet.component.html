@@ -1,0 +1,59 @@
+<div class="wallet-page">
+ 
+ 
+  <div class="wallet-header-center">
+    <div class="wallet-logo">
+      <div class="wallet-logo-icon">✦</div>
+      <div class="wallet-logo-text">Transfera</div>
+    </div>
+ 
+    <h2 class="wallet-title">Your Wallets</h2>
+    <p class="wallet-subtext">Manage all your multi-currency wallets easily</p>
+  </div>
+ 
+  <div class="wallet-body-wrapper">
+ 
+    <div *ngIf="wallets.length === 0" class="no-wallets">
+      No wallets added yet.
+    </div>
+ 
+    <div class="row justify-content-center" *ngIf="wallets.length > 0">
+ 
+      <div class="col-md-4 mb-4"
+           *ngFor="let wallet of wallets; trackBy: trackByWalletId">
+ 
+        <div class="wallet-card">
+ 
+          <div class="wallet-card-header">
+            <span class="wallet-type">{{ wallet.currency }} Wallet</span>
+ 
+            <span class="status"
+                  [class.active]="wallet.status === 'ACTIVE'">
+              {{ wallet.status }}
+            </span>
+          </div>
+ 
+          <div class="wallet-card-body">
+            <p class="label">Account Number</p>
+            <p class="value">{{ wallet.accountNumber }}</p>
+ 
+            <p class="label">Balance</p>
+            <h4 class="balance">{{ wallet.balance | number:'1.2-2' }}</h4>
+          </div>
+ 
+          <div class="wallet-card-actions">
+           
+            <button class="action-btn" (click)="toggleStatus(wallet)">
+              {{ wallet.status === 'ACTIVE' ? 'Pause' : 'Activate' }}
+            </button>
+           
+          </div>
+ 
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+ 
+ 

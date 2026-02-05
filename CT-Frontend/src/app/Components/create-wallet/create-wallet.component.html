@@ -1,0 +1,97 @@
+<div class="wallet-page">
+  <div class="wallet-card">
+ 
+    <div class="wallet-header">
+      <div class="wallet-logo">
+        <div class="wallet-logo-icon">✦</div>
+        <div class="wallet-logo-text">Transfera</div>
+      </div>
+ 
+      <h3 class="wallet-title">Create Wallet</h3>
+      <p class="wallet-subtext">Setup your digital multi-currency wallet</p>
+    </div>
+ 
+    @if(walletCreated){
+      <div class="alert alert-success text-center">
+        Wallet created successfully 🎉
+      </div>
+    }
+ 
+    @if(message && !walletCreated){
+      <div class="alert alert-danger text-center">
+        {{ message }}
+      </div>
+    }
+ 
+    <form [formGroup]="walletForm" (ngSubmit)="onSubmit()">
+ 
+      <div class="mb-3">
+        <label>Currency</label>
+        <select class="form-control"
+                formControlName="currency"
+                [class.is-invalid]="currency.invalid && currency.touched">
+          <option value="">Select Currency</option>
+          <option value="INR">INR</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+ 
+        @if(currency.invalid && currency.touched){
+          <div class="text-danger"><small>Currency is required</small></div>
+        }
+      </div>
+ 
+      <div class="mb-3">
+        <label>Account Number</label>
+        <input
+          type="text"
+          class="form-control"
+          maxlength="12"
+          formControlName="accountNumber"
+          [class.is-invalid]="accountNumber.invalid && accountNumber.touched"
+        />
+ 
+        @if(accountNumber.invalid && accountNumber.touched){
+          <div class="text-danger">
+            @if(accountNumber.hasError('required')){ <small>Required</small> }
+            @if(accountNumber.hasError('pattern')){ <small>Must be 12 digits</small> }
+          </div>
+        }
+      </div>
+ 
+      <div class="mb-3">
+        <label>Wallet Nickname</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="nickname"
+          [class.is-invalid]="nickname.invalid && nickname.touched"
+        />
+ 
+        @if(nickname.invalid && nickname.touched){
+          <div class="text-danger">
+            @if(nickname.hasError('required')){ <small>Required</small> }
+            @if(nickname.hasError('minlength')){ <small>Min 3 characters</small> }
+          </div>
+        }
+      </div>
+ 
+      <div class="mb-3">
+        <label>Initial Balance</label>
+        <input type="number" class="form-control" formControlName="initialBalance" />
+      </div>
+ 
+      <div class="mb-3">
+        <label>Purpose (Optional)</label>
+        <input type="text" class="form-control" formControlName="purpose" />
+      </div>
+ 
+      <button type="submit" class="btn btn-primary w-100" [disabled]="walletForm.invalid">
+        Create Wallet
+      </button>
+ 
+    </form>
+  </div>
+</div>
+ 
+ 

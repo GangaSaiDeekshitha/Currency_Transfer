@@ -1,0 +1,60 @@
+<div class="edit-bg">
+  <div class="edit-card">
+
+    <h3 class="edit-title">Edit Profile</h3>
+
+    <form [formGroup]="profileForm" (ngSubmit)="update()">
+
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control edit-input" formControlName="name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Date of Birth</label>
+        <input type="date" class="form-control edit-input" formControlName="dob">
+        <small class="text-danger">Date of birth cannot be edited</small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Gender</label>
+        <input class="form-control edit-input" formControlName="gender">
+      </div>
+
+      <hr class="edit-divider">
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control edit-input" formControlName="email">
+        <small class="text-danger">Email cannot be edited</small>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Phone Number</label>
+        <input
+          type="text"
+          class="form-control edit-input"
+          formControlName="phone">
+
+        @if (phone?.invalid && phone?.touched) {
+          <div class="text-danger small">
+            @if (phone?.hasError('required')) {
+              <small>Phone number is required</small>
+            }
+            @if (phone?.hasError('pattern')) {
+              <small>Phone number must be 10 digits</small>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        class="save-btn w-100"
+        type="submit"
+        [disabled]="profileForm.invalid">
+        Save Changes
+      </button>
+
+    </form>
+  </div>
+</div>

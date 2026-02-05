@@ -1,0 +1,94 @@
+<div class="container-fluid">
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+ 
+      <div class="card shadow p-4">
+        <h4 class="text-center mb-4">Add Beneficiary</h4>
+ 
+        <form [formGroup]="beneficiaryForm" (ngSubmit)="submit()">
+ 
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input class="form-control" formControlName="name">
+ 
+            @if (name?.invalid && name?.touched) {
+              <div class="text-danger small">
+                @if (name?.hasError('required')) {
+                  <small>Name is required</small>
+                }
+                @if (name?.hasError('pattern')) {
+                  <small>Minimum 3 letters, alphabets only</small>
+                }
+              </div>
+            }
+          </div>
+ 
+          <!-- Account Number -->
+          <div class="mb-3">
+            <label class="form-label">Account Number</label>
+            <input class="form-control" formControlName="bankAccountNo">
+ 
+            @if (bankAccountNo?.invalid && bankAccountNo?.touched) {
+              <div class="text-danger small">
+                <small>Account number must be 9–18 digits</small>
+              </div>
+            }
+          </div>
+ 
+          <!-- Bank Code -->
+          <div class="mb-3">
+            <label class="form-label">Bank Code</label>
+            <input class="form-control" formControlName="bankCode">
+ 
+            @if (bankCode?.invalid && bankCode?.touched) {
+              <div class="text-danger small">
+                <small>4–11 alphanumeric characters required</small>
+              </div>
+            }
+          </div>
+ 
+          <!-- Currency -->
+          <div class="mb-3">
+            <label class="form-label">Currency</label>
+            <select class="form-select" formControlName="currencyCode">
+              <option value="">Select Currency</option>
+              <option *ngFor="let c of currencies" [value]="c">{{ c }}</option>
+            </select>
+ 
+            @if (currencyCode?.invalid && currencyCode?.touched) {
+              <div class="text-danger small">
+                <small>Please select a currency</small>
+              </div>
+            }
+          </div>
+ 
+          <!-- Country -->
+          <div class="mb-4">
+            <label class="form-label">Country</label>
+            <select class="form-select" formControlName="country">
+              <option value="">Select Country</option>
+              <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+            </select>
+ 
+            @if (country?.invalid && country?.touched) {
+              <div class="text-danger small">
+                <small>Please select a country</small>
+              </div>
+            }
+          </div>
+ 
+          <button
+            type="submit"
+            class="btn btn-primary w-100"
+            [disabled]="beneficiaryForm.invalid">
+            Add Beneficiary
+          </button>
+ 
+        </form>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+ 
+ 

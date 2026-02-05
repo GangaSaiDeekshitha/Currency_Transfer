@@ -1,0 +1,77 @@
+<div class="container mt-5">
+  <div class="card shadow">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Beneficiaries</span>
+
+      <button
+        class="btn btn-primary btn-sm"
+        (click)="goToAddBeneficiary()">
+        Add Beneficiary
+      </button>
+    </div>
+
+    <div class="card-body">
+
+      <table
+        *ngIf="beneficiaries.length > 0"
+        class="table table-hover align-middle">
+
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Account No</th>
+            <th>Currency</th>
+            <th>Country</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let b of beneficiaries">
+            <td>{{ b.name }}</td>
+            <td>{{ b.bankAccountNo }}</td>
+            <td>{{ b.currencyCode }}</td>
+            <td>{{ b.country }}</td>
+
+           
+            <td>
+              <span
+                class="badge"
+                [ngClass]="b.status === 'ACTIVE'
+                  ? 'bg-success'
+                  : 'bg-danger'">
+                {{ b.status }}
+              </span>
+            </td>
+
+        
+            <td>
+              <button
+                *ngIf="b.status === 'ACTIVE'"
+                class="btn btn-sm btn-outline-danger"
+                (click)="deactivate(b.beneficiaryId)">
+                Deactivate
+              </button>
+
+              <button
+                *ngIf="b.status === 'INACTIVE'"
+                class="btn btn-sm btn-outline-success"
+                (click)="reactivate(b.beneficiaryId)">
+                Reactivate
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div
+        *ngIf="beneficiaries.length === 0"
+        class="text-center text-muted">
+        No beneficiaries added yet.
+      </div>
+
+    </div>
+  </div>
+</div>
